@@ -8,6 +8,8 @@ const MODEL_NAME = process.env.GEMINI_MODEL;
 
 // This map now reads all instructions from your environment variables
 const taskInstructions = {
+  "enhanced-text":
+    process.env.GEMINI_PROMPT_ENHANCED_TEXT,
   "check-grammar":
     process.env.GEMINI_PROMPT_CHECK_GRAMMAR,
   "en-to-bn":
@@ -30,7 +32,7 @@ export async function POST(req) {
   // Get the specific instruction for the selected task
   // Fallback to 'check-grammar' if the task is missing or the env var is not set
   const systemInstruction =
-    taskInstructions[task] || taskInstructions["check-grammar"];
+    taskInstructions[task] || taskInstructions["enhanced-text"];
 
   // Check if the instruction was actually found
   if (!systemInstruction) {

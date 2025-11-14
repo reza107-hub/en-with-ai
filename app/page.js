@@ -22,7 +22,7 @@ const CopyIcon = () => (
 );
 
 export default function Home() {
-  const [task, setTask] = useState('check-grammar');
+  const [task, setTask] = useState('enhanced-text');
   const [prompt, setPrompt] = useState('');
   const [result, setResult] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -98,6 +98,7 @@ export default function Home() {
               onChange={(e) => setTask(e.target.value)}
               className={inputStyles}
             >
+              <option value="enhanced-text">Enhanced Text</option>
               <option value="check-grammar">Check Grammar</option>
               <option value="en-to-bn">English to Bengali</option>
               <option value="bn-to-en">Bengali to English</option>
@@ -121,7 +122,7 @@ export default function Home() {
               }}
               className={`${inputStyles} min-h-[150px]`}
               rows={10}
-              placeholder="Enter your text here... (e.g., I am apple)"
+              placeholder="Enter your text here..."
             />
           </div>
 
